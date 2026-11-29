@@ -1,0 +1,5 @@
+# Repo-only files: keep them off the public site
+*.md
+.claude/
+__pycache__/
+_*.py

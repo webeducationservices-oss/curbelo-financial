@@ -4,6 +4,11 @@
   "headers": [
     {
       "source": "/(.*)",
+      "has": [{ "type": "host", "value": "curbelo-financial.vercel.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/(.*)",
       "headers": [
         {
           "key": "X-Frame-Options",
@@ -52,6 +57,10 @@
     }
   ],
   "redirects": [
+    { "source": "/blog", "destination": "/resources/", "permanent": true },
+    { "source": "/blog/", "destination": "/resources/", "permanent": true },
+    { "source": "/m", "destination": "/", "permanent": true },
+    { "source": "/m/", "destination": "/", "permanent": true },
     {
       "source": "/meet-your-curbelo-coach",
       "destination": "/about/",

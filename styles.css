@@ -196,12 +196,12 @@ main { min-height: 60vh; }
   line-height: 1.2;
 }
 .btn-primary {
-  background: var(--green-600);
+  background: var(--green-700);
   color: #fff;
   box-shadow: var(--shadow-glow-green);
 }
 .btn-primary:hover {
-  background: var(--green-700);
+  background: var(--green-800);
   transform: translateY(-2px);
   box-shadow: 0 12px 28px -8px rgba(5,150,105,0.5);
 }
@@ -1239,8 +1239,8 @@ main { min-height: 60vh; }
   color: var(--green-700);
 }
 .filter-btn.active {
-  background: var(--green-600);
-  border-color: var(--green-600);
+  background: var(--green-700);
+  border-color: var(--green-700);
   color: #fff;
 }
 
@@ -1665,6 +1665,7 @@ main { min-height: 60vh; }
   color: #fff;
   transform: translateY(-2px);
 }
+.footer-col h3,
 .footer-col h4 {
   font-family: var(--font-heading);
   font-size: 0.875rem;

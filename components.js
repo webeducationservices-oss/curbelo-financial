@@ -95,8 +95,31 @@
   // timer and fall back to posting with no token: form-notify records that as
   // missing_recaptcha_token, so the lead stays rescuable from the Spam tab
   // instead of vanishing.
-  function recaptchaToken(action) {
-    if (typeof grecaptcha === 'undefined' || !grecaptcha.execute) return Promise.resolve('');
+  // reCAPTCHA v3 loads when a visitor first touches a form instead of on every
+  // page view (about 400KB). loadRecaptcha() resolves once grecaptcha.ready has
+  // fired (execute only exists after that), or on error; the 8s timer below
+  // still caps the wait.
+  let recaptchaLoading = null;
+  function loadRecaptcha() {
+    if (recaptchaLoading) return recaptchaLoading;
+    recaptchaLoading = new Promise((resolve) => {
+      if (typeof grecaptcha !== 'undefined' && grecaptcha.ready) { grecaptcha.ready(() => resolve()); return; }
+      const s = document.createElement('script');
+      s.src = 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA_KEY;
+      s.async = true;
+      s.onload = () => { if (typeof grecaptcha !== 'undefined' && grecaptcha.ready) grecaptcha.ready(() => resolve()); else resolve(); };
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+    return recaptchaLoading;
+  }
+  document.addEventListener('focusin', (e) => {
+    if (e.target && e.target.closest && e.target.closest('form')) loadRecaptcha();
+  });
+
+  async function recaptchaToken(action) {
+    await Promise.race([loadRecaptcha(), new Promise((r) => setTimeout(r, 8000))]);
+    if (typeof grecaptcha === 'undefined' || !grecaptcha.execute) return '';
     const run = new Promise((resolve) => {
       try {
         grecaptcha.ready(() => {

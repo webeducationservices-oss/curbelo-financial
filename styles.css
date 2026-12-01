@@ -298,7 +298,7 @@ main { min-height: 60vh; }
   transition: color var(--t-base), background var(--t-base);
 }
 .nav-links a:hover { color: var(--green-600); }
-.nav-links a.active { color: var(--green-600); }
+.nav-links a.active { color: var(--green-700); }
 .nav-links a.active::after {
   content: '';
   position: absolute;
@@ -314,7 +314,7 @@ main { min-height: 60vh; }
   align-items: center;
   gap: 0.5rem;
   padding: 0.7rem 1.4rem;
-  background: var(--green-600);
+  background: var(--green-700);
   color: #fff !important;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -323,7 +323,7 @@ main { min-height: 60vh; }
   box-shadow: var(--shadow-glow-green);
 }
 .nav-cta:hover {
-  background: var(--green-700);
+  background: var(--green-800);
   transform: translateY(-1px);
 }
 .nav-toggle {
@@ -830,6 +830,7 @@ main { min-height: 60vh; }
   align-items: center;
   justify-content: center;
 }
+.affiliation-card h3,
 .affiliation-card h4 {
   font-family: var(--font-heading);
   font-size: 1rem;
@@ -1174,6 +1175,7 @@ main { min-height: 60vh; }
   justify-content: center;
   flex-shrink: 0;
 }
+.contact-item h3,
 .contact-item h4 {
   font-family: var(--font-heading);
   font-size: 1rem;
